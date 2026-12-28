@@ -1,0 +1,10 @@
+require("dotenv").config();
+const express=require("express"), cors=require("cors"), mongoose=require("mongoose");
+const app=express();
+app.use(cors({origin:process.env.CLIENT_URL||"http://localhost:5173"}));
+app.use(express.json({limit:"2mb"}));
+app.get("/",(req,res)=>res.json({success:true,message:"MonoSocial API is running"}));
+app.use("/api/auth",require("./routes/authRoutes"));
+app.use("/api/users",require("./routes/userRoutes"));
+app.use("/api/posts",require("./routes/postRoutes"));
+mongoose.connect(process.env.MONGO_URI).then(()=>app.listen(process.env.PORT||5000,()=>console.log("MongoDB connected; server running"))).catch(e=>{console.error(e.message);process.exit(1)});
